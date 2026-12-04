@@ -1,0 +1,12 @@
+{
+  "id": "pure-oled-black-white",
+  "name": "Pure OLED Black White",
+  "version": "3.5.2",
+  "published_version": "3.5.1",
+  "published": false,
+  "tests": 4,
+  "command": "python -B -m unittest discover -s tests -v",
+  "warning_patterns": 0,
+  "result": "Passed",
+  "checked_at": "2026-12-04T18:21:46.038520+00:00"
+}

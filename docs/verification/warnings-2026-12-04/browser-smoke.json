@@ -1,0 +1,14 @@
+{
+  "id": "pure-oled-black-white",
+  "version": "3.5.2",
+  "kind": "theme",
+  "passed": true,
+  "modes": [
+    "dark",
+    "light"
+  ],
+  "environment": "Chromium browser with representative Obsidian workspace markup",
+  "folder_titles_per_mode": 154,
+  "native_desktop": "Not run: Obsidian CLI reports the app is not running. Windows Computer Use discovery timed out after retry and reset. User was asked to open Obsidian.",
+  "checked_at": "2026-12-04T18:43:44.776823+00:00"
+}

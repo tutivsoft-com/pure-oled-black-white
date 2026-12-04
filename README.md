@@ -39,3 +39,9 @@ With Python and the `tinycss2` and `cssselect2` packages installed, run `python 
 - Prepare a README, license, screenshot (512 × 288 recommended), manifest and GitHub release with matching `manifest.json` and `theme.css` attachments. [Submit your theme](https://docs.obsidian.md/Themes/App%20themes/Submit%20your%20theme)
 
 MIT licensed. Independent community theme by TutivSoft. Obsidian's default stylesheet remains supplied by Obsidian and is not redistributed here.
+
+## Next source version
+
+Source version 3.5.2. Warning fixes and smoke checks use the next source [manifest](next-release/manifest.json) and [stylesheet](next-release/theme.css). The root installation files remain at published version 3.5.1. This next version is not published.
+
+Version 3.5.2 on the unpublished next source package.

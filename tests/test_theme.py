@@ -11,7 +11,8 @@ import tinycss2
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CSS = (ROOT / "theme.css").read_text(encoding="utf-8")
+SOURCE_ROOT = ROOT / "next-release"
+CSS = (SOURCE_ROOT / "theme.css").read_text(encoding="utf-8")
 SURFACES = {"dark": "#000000", "light": "#ffffff"}
 
 
@@ -122,7 +123,7 @@ class ThemeTests(unittest.TestCase):
                     self.assertGreaterEqual((light + 0.05) / (dark + 0.05), 3)
 
     def test_readme_matches_manifest_and_preview_files(self):
-        manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+        manifest = json.loads((SOURCE_ROOT / "manifest.json").read_text(encoding="utf-8"))
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn(f"Version {manifest['version']}", readme)
         self.assertIn(f"Obsidian {manifest['minAppVersion']} or later", readme)

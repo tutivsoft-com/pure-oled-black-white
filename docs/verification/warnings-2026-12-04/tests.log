@@ -1,0 +1,9 @@
+test_accents_are_visible_on_pure_surfaces (test_theme.ThemeTests.test_accents_are_visible_on_pure_surfaces) ... ok
+test_primary_button_keeps_surface_and_native_focus (test_theme.ThemeTests.test_primary_button_keeps_surface_and_native_focus) ... ok
+test_readme_matches_manifest_and_preview_files (test_theme.ThemeTests.test_readme_matches_manifest_and_preview_files) ... ok
+test_settings_toggle_has_contrasting_states_on_pure_surface (test_theme.ThemeTests.test_settings_toggle_has_contrasting_states_on_pure_surface) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.129s
+
+OK
