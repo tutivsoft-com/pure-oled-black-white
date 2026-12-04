@@ -1,0 +1,14 @@
+{
+  "name": "Pure OLED Black White",
+  "version": "3.5.1",
+  "repository": "tutivsoft-com/pure-oled-black-white",
+  "checks": "python -B -m unittest discover -s tests -v",
+  "result": "Passed",
+  "asset_sha256": {
+    "manifest.json": "b1a6399907af3878b7bf90f76b0f453ada8c974834f63cc5510ce4296a6cf00b",
+    "theme.css": "1e5683b478654fe487229c0fdd2dbf79c5b3be0b327c49b1ce38eb94aeff568a"
+  },
+  "checked_at": "2026-12-04T17:26:38.611411+00:00",
+  "community": "Publication pending",
+  "acceptance_scope": "Local stylesheet and source tests. Existing dated desktop evidence is retained. No new physical mobile or e-ink check."
+}
