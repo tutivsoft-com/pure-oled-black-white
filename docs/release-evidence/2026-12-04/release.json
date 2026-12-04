@@ -10,5 +10,49 @@
   },
   "checked_at": "2026-12-04T17:26:38.611411+00:00",
   "community": "Publication pending",
-  "acceptance_scope": "Local stylesheet and source tests. Existing dated desktop evidence is retained. No new physical mobile or e-ink check."
+  "acceptance_scope": "Local stylesheet and source tests. Existing dated desktop evidence is retained. No new physical mobile or e-ink check.",
+  "preview": {
+    "kind": "theme",
+    "id": "pure-oled-black-white",
+    "sha": "477f935128a55f7bcaa09dbfacb8001a9b1fc1e3",
+    "ref": "477f935128a55f7bcaa09dbfacb8001a9b1fc1e3",
+    "status": "Completed",
+    "observedAt": "2026-12-04T17:37:15.361Z",
+    "findings": []
+  },
+  "github_release_url": "https://github.com/tutivsoft-com/pure-oled-black-white/releases/tag/3.5.1",
+  "public_tag": "3.5.1",
+  "public_candidate_commit": "477f935128a55f7bcaa09dbfacb8001a9b1fc1e3",
+  "github_published_at": "2026-12-04T17:41:46Z",
+  "downloaded_asset_sha256": {
+    "manifest.json": "b1a6399907af3878b7bf90f76b0f453ada8c974834f63cc5510ce4296a6cf00b",
+    "theme.css": "1e5683b478654fe487229c0fdd2dbf79c5b3be0b327c49b1ce38eb94aeff568a"
+  },
+  "downloaded_assets_verified": true,
+  "state": "Verified Obsidian Community Current release",
+  "asset_verified_at": "2026-12-04T17:41:51.574284+00:00",
+  "public_listing": {
+    "url": "https://community.obsidian.md/themes/pure-oled-black-white",
+    "version": "3.5.1",
+    "observed_at": "2026-12-04T17:54:48.045Z",
+    "screenshot_loaded": true,
+    "screenshot_dimensions": [
+      640,
+      500
+    ],
+    "obsidian_handoff_link_present": true
+  },
+  "final_audit": {
+    "kind": "theme",
+    "id": "pure-oled-black-white",
+    "version": "3.5.1",
+    "sha": "477f935128a55f7bcaa09dbfacb8001a9b1fc1e3",
+    "status": "Completed",
+    "currentVersion": "3.5.1",
+    "observedAt": "2026-12-04T17:49:59.848Z",
+    "findings": []
+  },
+  "finding_dispositions": {},
+  "community_url": "https://community.obsidian.md/account/themes/pure-oled-black-white",
+  "community_publication_confirmed": true
 }
