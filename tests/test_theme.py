@@ -11,15 +11,16 @@ import tinycss2
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_ROOT = ROOT / "next-release"
-CSS = (SOURCE_ROOT / "theme.css").read_text(encoding="utf-8")
 SURFACES = {"dark": "#000000", "light": "#ffffff"}
 
 
 class ThemeTests(unittest.TestCase):
+    source = ROOT
+
     def setUp(self):
+        self.css = (self.source / "theme.css").read_text(encoding="utf-8")
         self.matcher = cssselect2.Matcher()
-        rules = tinycss2.parse_stylesheet(CSS, skip_whitespace=True, skip_comments=True)
+        rules = tinycss2.parse_stylesheet(self.css, skip_whitespace=True, skip_comments=True)
         for rule in rules:
             self.assertEqual(rule.type, "qualified-rule")
             declarations = tinycss2.parse_declaration_list(
@@ -123,13 +124,17 @@ class ThemeTests(unittest.TestCase):
                     self.assertGreaterEqual((light + 0.05) / (dark + 0.05), 3)
 
     def test_readme_matches_manifest_and_preview_files(self):
-        manifest = json.loads((SOURCE_ROOT / "manifest.json").read_text(encoding="utf-8"))
+        manifest = json.loads((self.source / "manifest.json").read_text(encoding="utf-8"))
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn(f"Version {manifest['version']}", readme)
         self.assertIn(f"Obsidian {manifest['minAppVersion']} or later", readme)
-        self.assertIn(f"{manifest['name']} {manifest['version']}", CSS)
+        self.assertIn(f"{manifest['name']} {manifest['version']}", self.css)
         for image in re.findall(r"!\[[^\]]+\]\(([^)]+)\)", readme):
             self.assertTrue((ROOT / image).is_file(), image)
+
+
+class NextThemeTests(ThemeTests):
+    source = ROOT / "next-release"
 
 
 if __name__ == "__main__":

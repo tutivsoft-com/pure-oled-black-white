@@ -25,11 +25,11 @@ Open **Settings > Appearance > Themes > Manage**, search for **Pure OLED Black W
 3. Open Settings > Appearance and select Pure OLED Black White.
 4. Choose Dark or Light under Base color scheme.
 
-Version 3.5.1 on `main`. Requires Obsidian 1.10.6 or later. Supports Dark and Light.
+Version 3.5.1 is the published package at the repository root. Requires Obsidian 1.10.6 or later. Supports Dark and Light.
 
 ## Check locally
 
-With Python and the `tinycss2` and `cssselect2` packages installed, run `python -B -m unittest discover -s tests` from the repository root. The checks cover colors and control states in both modes, CSS syntax, and version consistency.
+With Python and the `tinycss2` and `cssselect2` packages installed, run `python -B -m unittest discover -s tests` from the repository root. The checks cover colors and control states in both modes, CSS syntax, and version consistency for both packages. See the [browser checks and screenshots](docs/qa-20261217/README.md) for rendered examples.
 
 ## Official references
 
@@ -42,6 +42,4 @@ MIT licensed. Independent community theme by TutivSoft. Obsidian's default style
 
 ## Next source version
 
-Source version 3.5.2. Warning fixes and smoke checks use the next source [manifest](next-release/manifest.json) and [stylesheet](next-release/theme.css). The root installation files remain at published version 3.5.1. This next version is not published.
-
-Version 3.5.2 on the unpublished next source package.
+Version 3.5.2 is unpublished. Its [manifest](next-release/manifest.json) and [stylesheet](next-release/theme.css) are for testing. The stylesheet differs from 3.5.1 only in its version comment.
