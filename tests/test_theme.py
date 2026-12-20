@@ -101,7 +101,7 @@ class ThemeTests(unittest.TestCase):
                 self.assertIn("var(--text-on-accent)", button["box-shadow"])
                 self.assertNotIn("box-shadow", focused)
 
-    def test_settings_toggle_has_contrasting_states_on_pure_surface(self):
+    def assert_contrast(self, first, second, minimum):
         def luminance(color):
             channels = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
             linear = [
@@ -111,6 +111,22 @@ class ThemeTests(unittest.TestCase):
             ]
             return sum(value * weight for value, weight in zip(linear, (0.2126, 0.7152, 0.0722)))
 
+        dark, light = sorted((luminance(first), luminance(second)))
+        self.assertGreaterEqual((light + 0.05) / (dark + 0.05), minimum)
+
+    def test_icon_states_and_note_text_contrast(self):
+        for mode, surface in SURFACES.items():
+            body, _ = self.styles(mode, "<div />")
+            for suffix in ("", "-hover", "-active", "-focused"):
+                with self.subTest(mode=mode, state=suffix):
+                    self.assert_contrast(self.color("--icon-color" + suffix, body), surface, 3)
+            text = self.color("--text-normal", body)
+            for name in ("--background-primary", "--text-selection", "--text-highlight-bg",
+                         "--text-highlight-bg-active"):
+                with self.subTest(mode=mode, background=name):
+                    self.assert_contrast(text, self.color(name, body), 4.5)
+
+    def test_settings_toggle_has_contrasting_states_on_pure_surface(self):
         for mode, surface in SURFACES.items():
             with self.subTest(mode=mode):
                 for suffix, expected in (("", "--text-faint"), (" is-enabled", "--color-blue")):
@@ -120,8 +136,7 @@ class ThemeTests(unittest.TestCase):
                     self.assertEqual(track, surface)
                     self.assertEqual(thumb, self.color(expected, toggle))
                     self.assertIn("var(--toggle-thumb-color)", toggle["box-shadow"])
-                    dark, light = sorted((luminance(track), luminance(thumb)))
-                    self.assertGreaterEqual((light + 0.05) / (dark + 0.05), 3)
+                    self.assert_contrast(track, thumb, 3)
 
     def test_readme_matches_manifest_and_preview_files(self):
         manifest = json.loads((self.source / "manifest.json").read_text(encoding="utf-8"))
